@@ -1,7 +1,12 @@
 "use client";
 
 import { useState } from "react";
+import { Rocket } from "lucide-react";
+
 import { analyzeMission } from "@/lib/api";
+
+import MissionForm from "@/components/mission/MissionForm";
+import ResultCard from "@/components/mission/ResultCard";
 
 export default function MissionPage() {
   const [missionName, setMissionName] = useState("");
@@ -9,80 +14,91 @@ export default function MissionPage() {
   const [duration, setDuration] = useState("");
 
   const [result, setResult] = useState<any>(null);
+  const [loading, setLoading] = useState(false);
 
   async function handleAnalyze() {
-    const data = await analyzeMission({
-      mission_name: missionName,
-      destination,
-      duration: Number(duration),
-    });
+    setLoading(true);
 
-    setResult(data);
+    try {
+      const data = await analyzeMission({
+        mission_name: missionName,
+        destination,
+        duration: Number(duration),
+      });
+
+      setResult(data);
+    } finally {
+      setLoading(false);
+    }
   }
 
   return (
-    <div className="max-w-xl mx-auto mt-20 space-y-4">
+    <main className="relative min-h-screen overflow-hidden px-6 py-20">
 
-      <h1 className="text-4xl font-bold">
-        NOVA AI
-      </h1>
+      {/* Background Glow */}
+      <div className="absolute -top-40 -left-32 h-96 w-96 rounded-full bg-blue-600/20 blur-3xl" />
 
-      <input
-        className="border p-3 w-full rounded"
-        placeholder="Mission Name"
-        value={missionName}
-        onChange={(e) => setMissionName(e.target.value)}
-      />
+      <div className="absolute top-96 -right-32 h-96 w-96 rounded-full bg-cyan-500/20 blur-3xl" />
 
-      <input
-        className="border p-3 w-full rounded"
-        placeholder="Destination"
-        value={destination}
-        onChange={(e) => setDestination(e.target.value)}
-      />
+      <div className="relative max-w-5xl mx-auto">
 
-      <input
-        className="border p-3 w-full rounded"
-        placeholder="Duration"
-        value={duration}
-        onChange={(e) => setDuration(e.target.value)}
-      />
+        {/* Hero */}
+        <div className="text-center mb-16">
 
-      <button
-        onClick={handleAnalyze}
-        className="bg-blue-600 text-white px-5 py-3 rounded"
-      >
-        Analyze
-      </button>
+          <div className="inline-flex items-center gap-2 rounded-full border border-blue-500/20 bg-blue-500/10 px-4 py-2 text-blue-300 mb-6">
 
-      {result && (
-        <div className="border rounded p-5 mt-6 space-y-2">
+            <Rocket size={18} />
 
-          <h2 className="text-2xl font-bold">
-            Result
-          </h2>
+            AI Mission Analysis
 
-          <p>
-            Success Probability:
-            {" "}
-            {result.success_probability}%
-          </p>
+          </div>
 
-          <p>
-            Risk Score:
-            {" "}
-            {result.risk_score}
-          </p>
+          <h1 className="text-5xl md:text-6xl font-extrabold text-white mb-5">
 
-          <p>
-            Recommendation:
-            {" "}
-            {result.recommendation}
+            Analyze Your Next{" "}
+
+            <span className="bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">
+              Space Mission
+            </span>
+
+          </h1>
+
+          <p className="text-slate-300 text-lg leading-8 max-w-2xl mx-auto">
+
+            Enter your mission details and let NOVA AI
+            estimate mission success probability,
+            evaluate risks, and generate intelligent
+            recommendations before launch.
+
           </p>
 
         </div>
-      )}
 
-    </div>
+        {/* Form */}
+        <MissionForm
+          missionName={missionName}
+          destination={destination}
+          duration={duration}
+          setMissionName={setMissionName}
+          setDestination={setDestination}
+          setDuration={setDuration}
+          onAnalyze={handleAnalyze}
+          loading={loading}
+        />
+
+        {/* Result */}
+        {result && (
+          <div className="mt-10">
+            <ResultCard
+              successProbability={result.success_probability}
+              riskScore={result.risk_score}
+              recommendation={result.recommendation}
+            />
+          </div>
+        )}
+
+      </div>
+
+    </main>
   );
 }

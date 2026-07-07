@@ -1,0 +1,8 @@
+mission_name,destination,duration,success_probability,risk_score,recommendation
+Mars Mission,Mars,365,95.0,0.05,Mission looks promising.
+Mars Mission,Mars,356,94.0,0.06,Mission looks promising.
+Mars Mission,Mars,356,94.0,0.06,Mission looks promising.
+Mars Mission,Mars,356,94.0,0.06,Mission looks promising.
+MoonMission,Moon,450,19.0,0.81,Mission is considered risky.
+Mars Mission,Mars,400,85.0,0.15,Mission looks promising.
+Mars Mission,Mars,503,13.0,0.87,Mission is considered risky.

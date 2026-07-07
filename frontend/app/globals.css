@@ -128,3 +128,47 @@
     @apply font-sans;
   }
 }
+
+body {
+  background:
+    radial-gradient(circle at top, #1e3a8a 0%, #020617 40%, #000000 100%);
+  color: white;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+::selection {
+  background: #2563eb;
+  color: white;
+}
+
+body{
+  background:
+      radial-gradient(circle at top,#1d4ed8 0%,#020617 35%,#000000 100%);
+  color:white;
+}
+
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background-image:
+      radial-gradient(white 1px,transparent 1px);
+  background-size:40px 40px;
+
+  opacity:.12;
+
+  pointer-events:none;
+}
+
+body {
+  background: radial-gradient(circle at top, #1e3a8a 0%, #0f172a 35%, #020617 100%);
+  min-height: 100vh;
+}
+
+::selection {
+  background: #2563eb;
+  color: white;
+}

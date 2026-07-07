@@ -1,56 +1,87 @@
+"use client";
+
+import {
+  Rocket,
+  BrainCircuit,
+  ChartNoAxesCombined,
+} from "lucide-react";
+
 import {
   Card,
   CardContent,
-  CardHeader,
-  CardTitle,
 } from "@/components/ui/card";
-
-import Container from "@/components/shared/Container";
-import SectionTitle from "@/components/shared/SectionTitle";
 
 const features = [
   {
+    icon: Rocket,
     title: "Mission Planning",
-    description: "Plan and simulate space missions with AI assistance.",
+    desc: "Analyze space missions before launch."
   },
   {
-    title: "Risk Prediction",
-    description: "Analyze mission risks using machine learning models.",
+    icon: BrainCircuit,
+    title: "Machine Learning",
+    desc: "AI predicts mission success probability."
   },
   {
-    title: "Data Visualization",
-    description: "Transform complex space data into interactive charts.",
+    icon: ChartNoAxesCombined,
+    title: "Mission Analytics",
+    desc: "Track historical mission performance."
   },
 ];
 
 export default function Features() {
   return (
-    <section className="py-24 bg-black text-white">
-      <Container>
-        <SectionTitle
-          title="Platform Features"
-          subtitle="Powerful AI tools for space mission analysis."
-        />
+    <section className="mx-auto max-w-7xl px-6 py-24">
 
-        <div className="grid gap-6 md:grid-cols-3">
-          {features.map((feature) => (
+      <h2 className="text-center text-4xl font-bold">
+
+        Why NOVA AI?
+
+      </h2>
+
+      <div className="mt-16 grid gap-8 md:grid-cols-3">
+
+        {features.map((feature) => {
+
+          const Icon = feature.icon;
+
+          return (
+
             <Card
               key={feature.title}
-              className="bg-zinc-900 border-zinc-800"
+              className="border-white/10 bg-white/5 backdrop-blur-xl transition hover:-translate-y-2 hover:border-blue-500/40"
             >
-              <CardHeader>
-                <CardTitle>{feature.title}</CardTitle>
-              </CardHeader>
 
-              <CardContent>
-                <p className="text-zinc-400">
-                  {feature.description}
+              <CardContent className="p-8">
+
+                <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-xl bg-blue-500/20">
+
+                  <Icon className="text-blue-400" />
+
+                </div>
+
+                <h3 className="text-2xl font-bold">
+
+                  {feature.title}
+
+                </h3>
+
+                <p className="mt-4 text-slate-400">
+
+                  {feature.desc}
+
                 </p>
+
               </CardContent>
+
             </Card>
-          ))}
-        </div>
-      </Container>
+
+          );
+
+        })}
+
+      </div>
+
     </section>
   );
 }
