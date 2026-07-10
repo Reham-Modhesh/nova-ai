@@ -1,116 +1,168 @@
 "use client";
 
-import { Rocket, Loader2 } from "lucide-react";
+import {
+  Card,
+  CardContent,
+} from "@/components/ui/card";
 
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
 type Props = {
   missionName: string;
+
+  agency: string | null;
+
   destination: string;
+
+  missionCategory: string | null;
+
+  crewType: string | null;
+
   duration: string;
-  
 
   setMissionName: (v: string) => void;
+
+  setAgency: (v: string | null) => void;
+
   setDestination: (v: string) => void;
+
+  setMissionCategory: (v: string | null) => void;
+
+  setCrewType: (v: string | null) => void;
+
   setDuration: (v: string) => void;
 
   onAnalyze: () => void;
+
   loading: boolean;
 };
 
 export default function MissionForm({
   missionName,
+  agency,
   destination,
+  missionCategory,
+  crewType,
   duration,
   loading,
   setMissionName,
+  setAgency,
   setDestination,
+  setMissionCategory,
+  setCrewType,
   setDuration,
   onAnalyze,
 }: Props) {
   return (
-    <Card className="max-w-2xl mx-auto shadow-2xl border-white/10 bg-white/5 backdrop-blur-xl">
+    <Card className="bg-white/5 border-white/10 backdrop-blur-xl shadow-xl">
+      <CardContent className="p-8 space-y-5">
 
-      <CardHeader>
+        <Input
+          placeholder="Mission Name"
+          value={missionName}
+          onChange={(e) => setMissionName(e.target.value)}
+        />
 
-        <CardTitle className="flex items-center gap-3 text-3xl">
+        <Select value={agency} onValueChange={setAgency}>
+          <SelectTrigger>
+            <SelectValue placeholder="Select Agency" />
+          </SelectTrigger>
 
-          <Rocket className="text-blue-500" />
+          <SelectContent>
+            <SelectItem value="NASA">NASA</SelectItem>
+            <SelectItem value="ESA">ESA</SelectItem>
+            <SelectItem value="SpaceX">SpaceX</SelectItem>
+            <SelectItem value="Roscosmos">Roscosmos</SelectItem>
+            <SelectItem value="ISRO">ISRO</SelectItem>
+            <SelectItem value="CNSA">CNSA</SelectItem>
+          </SelectContent>
+        </Select>
 
-          Analyze Mission
+        <Input
+          placeholder="Destination"
+          value={destination}
+          onChange={(e) => setDestination(e.target.value)}
+        />
 
-        </CardTitle>
+        <Select
+          value={missionCategory}
+          onValueChange={setMissionCategory}
+        >
+          <SelectTrigger>
+            <SelectValue placeholder="Mission Category" />
+          </SelectTrigger>
 
-      </CardHeader>
+          <SelectContent>
+            <SelectItem value="Exploration">
+              Exploration
+            </SelectItem>
 
-      <CardContent className="space-y-6">
+            <SelectItem value="Communication">
+              Communication
+            </SelectItem>
 
-        <div className="space-y-2">
+            <SelectItem value="Research">
+              Research
+            </SelectItem>
 
-          <label className="text-sm text-slate-400">
-            Mission Name
-          </label>
+            <SelectItem value="Navigation">
+              Navigation
+            </SelectItem>
 
-          <Input
-            placeholder="Mars Explorer"
-            value={missionName}
-            onChange={(e) => setMissionName(e.target.value)}
-          />
+            <SelectItem value="Military">
+              Military
+            </SelectItem>
+          </SelectContent>
+        </Select>
 
-        </div>
+        <Select
+          value={crewType}
+          onValueChange={setCrewType}
+        >
+          <SelectTrigger>
+            <SelectValue placeholder="Crew Type" />
+          </SelectTrigger>
 
-        <div className="space-y-2">
+          <SelectContent>
+            <SelectItem value="Human">
+              Human
+            </SelectItem>
 
-          <label className="text-sm text-slate-400">
-            Destination
-          </label>
+            <SelectItem value="Robotic">
+              Robotic
+            </SelectItem>
 
-          <Input
-            placeholder="Mars"
-            value={destination}
-            onChange={(e) => setDestination(e.target.value)}
-          />
+            <SelectItem value="Uncrewed">
+              Uncrewed
+            </SelectItem>
+          </SelectContent>
+        </Select>
 
-        </div>
-
-        <div className="space-y-2">
-
-          <label className="text-sm text-slate-400">
-            Duration (days)
-          </label>
-
-          <Input
-            type="number"
-            placeholder="365"
-            value={duration}
-            onChange={(e) => setDuration(e.target.value)}
-          />
-
-        </div>
+        <Input
+          type="number"
+          placeholder="Duration"
+          value={duration}
+          onChange={(e) => setDuration(e.target.value)}
+        />
 
         <Button
-  size="lg"
-  className="w-full"
-  onClick={onAnalyze}
-  disabled={loading}
->
-  {loading ? (
-    <>
-      <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-      Analyzing Mission...
-    </>
-  ) : (
-    <>
-      <Rocket className="mr-2 h-4 w-4" />
-      Analyze Mission
-    </>
-  )}
-</Button>
+          onClick={onAnalyze}
+          disabled={loading}
+          className="w-full h-12 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-500"
+        >
+          {loading ? "Analyzing..." : "Analyze Mission"}
+        </Button>
 
       </CardContent>
-
     </Card>
   );
 }

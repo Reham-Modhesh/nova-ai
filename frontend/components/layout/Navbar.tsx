@@ -34,6 +34,17 @@ export default function Navbar() {
 
           {/* Links */}
 
+          <Link
+  href="/about"
+  className={`transition ${
+    pathname === "/about"
+      ? "text-blue-400 font-semibold"
+      : "text-slate-300 hover:text-white"
+  }`}
+>
+  About
+</Link>
+
           <nav className="hidden md:flex items-center gap-8">
 
             <Link
@@ -52,6 +63,10 @@ export default function Navbar() {
   }`}
 >
   Mission
+</Link>
+
+<Link href="/insights">
+  Insights
 </Link>
 
             <Link

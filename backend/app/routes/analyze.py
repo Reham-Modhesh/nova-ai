@@ -12,8 +12,11 @@ def analyze(data: MissionRequest):
 
     result = predict(
         mission_name=data.mission_name,
+        agency=data.agency,
         destination=data.destination,
-        duration=data.duration
+        mission_category=data.mission_category,
+        crew_type=data.crew_type,
+        duration=data.duration,
     )
 
     save_mission(data, result)
