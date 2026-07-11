@@ -1,13 +1,25 @@
 "use client";
 
 import { useEffect, useState } from "react";
+
 import OverviewCards from "@/app/insights/OverviewCards";
 import AgencyChart from "@/app/insights/AgencyChart";
+import CategoryChart from "@/app/insights/CategoryChart";
+import CrewChart from "@/app/insights/CrewChart";
+import TopDestinations from "@/app/insights/TopDestinations";
+import AgencySuccessChart from "@/app/insights/AgencySuccessChart";
+import RiskDistributionChart from "@/app/insights/RiskDistributionChart";
+import QuickInsights from "@/app/insights/QuickInsights";
 
 type Mission = {
   mission_name: string;
   agency: string;
+  destination: string;
+  mission_category: string;
+  crew_type: string;
+  duration: number;
   success_probability: number;
+  risk_score: number;
   recommendation: string;
 };
 
@@ -16,33 +28,44 @@ export default function InsightsPage() {
 
   useEffect(() => {
     fetch("http://127.0.0.1:8000/history")
-      .then((res) => res.json())
-      .then((data) => setMissions(data));
+      .then((res) => {
+        if (!res.ok) {
+          throw new Error("Failed to fetch missions");
+        }
+
+        return res.json();
+      })
+      .then((data) => {
+        setMissions(data);
+      })
+      .catch((error) => {
+        console.error(error);
+      });
   }, []);
 
   const total = missions.length;
 
   const success = missions.filter(
-    (m) => m.success_probability >= 70
+    (mission) => mission.success_probability >= 70
   ).length;
 
   const failed = missions.filter(
-    (m) => m.success_probability < 70
+    (mission) => mission.success_probability < 70
   ).length;
 
   const average =
-    missions.length === 0
+    total === 0
       ? 0
       : Math.round(
           missions.reduce(
-            (sum, m) => sum + m.success_probability,
+            (sum, mission) =>
+              sum + mission.success_probability,
             0
-          ) / missions.length
+          ) / total
         );
 
   return (
     <div className="max-w-7xl mx-auto py-12">
-
       <h1 className="text-5xl font-bold mb-3">
         AI Insights
       </h1>
@@ -57,8 +80,38 @@ export default function InsightsPage() {
         failed={failed}
         average={average}
       />
-      <AgencyChart missions={missions} />
 
+     <div className="space-y-6">
+
+  <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
+    <AgencyChart missions={missions} />
+
+    <AgencySuccessChart missions={missions} />
+  </div>
+
+
+  <div className="grid grid-cols-1 xl:grid-cols-5 gap-6 items-stretch">
+
+  <div className="xl:col-span-3">
+    <CategoryChart missions={missions} />
+  </div>
+
+  <div className="xl:col-span-2 grid gap-6">
+    <TopDestinations missions={missions} />
+
+    <QuickInsights missions={missions} />
+  </div>
+
+</div>
+
+
+  <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
+    <CrewChart missions={missions} />
+
+    <RiskDistributionChart missions={missions} />
+  </div>
+
+</div>
     </div>
   );
 }

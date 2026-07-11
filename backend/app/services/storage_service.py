@@ -1,30 +1,33 @@
-import csv
-import os
-
-CSV_FILE = "missions.csv"
+from app.database.database import SessionLocal
+from app.models.mission import Mission
 
 
 def save_mission(data, result):
-    file_exists = os.path.exists(CSV_FILE)
+    db = SessionLocal()
 
-    with open(CSV_FILE, "a", newline="", encoding="utf-8") as file:
-        writer = csv.writer(file)
+    try:
+        mission = Mission(
+            mission_name=data.mission_name,
+            agency=data.agency,
+            destination=data.destination,
+            mission_category=data.mission_category,
+            crew_type=data.crew_type,
+            duration=data.duration,
+            success_probability=result["success_probability"],
+            risk_score=result["risk_score"],
+            recommendation=result["recommendation"],
+        )
 
-        if not file_exists:
-            writer.writerow([
-                "mission_name",
-                "destination",
-                "duration",
-                "success_probability",
-                "risk_score",
-                "recommendation",
-            ])
+        db.add(mission)
+        db.commit()
+        db.refresh(mission)
 
-        writer.writerow([
-            data.mission_name,
-            data.destination,
-            data.duration,
-            result["success_probability"],
-            result["risk_score"],
-            result["recommendation"],
-        ])
+        print(f"Mission saved successfully with ID: {mission.id}")
+
+    except Exception as error:
+        db.rollback()
+        print(f"Error saving mission: {error}")
+        raise
+
+    finally:
+        db.close()

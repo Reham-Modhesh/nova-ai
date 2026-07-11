@@ -20,6 +20,7 @@ def predict(
 
     X = pd.DataFrame(
         [{
+            
             "Agency": agency,
             "Destination": destination,
             "Mission_Category": mission_category,
